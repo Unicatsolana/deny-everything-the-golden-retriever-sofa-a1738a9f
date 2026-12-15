@@ -133,3 +133,17 @@ Glance test: golden dog, white fluff everywhere, coral cushion burst
 open at his paw, fluff on his head and mouth, eyes slid away from the
 wreck, "It was already like this." Every brief element is in the frame
 and the face is the joke. Deterministic across two runs, same sha256.
+
+## Round 5: stdlib renderer
+
+The PIL entry never reached the judge: the grader runs Python 3.13
+stdlib only, so `from PIL import Image` exited 1. The composition was
+kept exactly; the renderer was replaced with a hand-written stdlib
+rasterizer, stroke font, and PNG encoder (details and grader-style
+verification in TEST_RESULTS.md). Quality against the PIL version:
+shapes and staging identical, edges equally clean after the 2x box
+downscale, caption now hand-lettered strokes instead of DejaVu Bold —
+slightly less uniform, still instantly legible, and arguably closer
+to editorial-cartoon lettering. File shrank from 334,653 to 71,649
+bytes. No concept change: the denial gag was never the problem, the
+import was.
